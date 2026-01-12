@@ -3,6 +3,12 @@ const bcrypt = require('bcrypt');
 const User = require('../../models/user/user.model');
 const Standard = require('../../models/standard/standardModel')
 
+const getStudent = async (req, res) => {
+    const allStudent = await User.find({role: "student"});
+    console.log("All Teacher: ", allStudent);
+    res.json(allStudent);
+}
+
 const StudentRegister = async (req, res) => {
   try {
     const { teacherId, standardId } = req.body;
@@ -106,8 +112,34 @@ const deleteStudent = async (req, res) => {
       }
 }
 
+const viewStudentProfile = async (req, res) => {
+    try {
+        const studentId = req.params.id;
+        console.log("Student id is: ", studentId);
+        const student = await User.findOne({_id: studentId, role: "student"});
+        if (!student){
+            return res.status(404).json({message: "Student not found."})
+        }
+        // console.log("Teacher Info: ", teacher);
+        // const 
+        // console.log("View teacher profile.");
+        res.status(200).json({
+            name: student.name,
+            first_name: student.first_name,
+            last_name: student.last_name,
+            email: student.email,
+            role: student.role
+        });
+    } catch (error) {
+        console.error("Error: ", error);
+        res.status(500).json({message: "Server error"});
+    }
+};
+
 module.exports = {
+    getStudent,
     StudentRegister,
     editStudent,
-    deleteStudent
+    deleteStudent,
+    viewStudentProfile
 };

@@ -102,14 +102,15 @@ const userSchema = new mongoose.Schema({
   standardId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Standard"
-  }
-
-});
-
-// Auto update timestamp on save
-userSchema.pre("save", async function (next) {
-  this.last_updated = Date.now();
-  next();
-});
+  },
+  attendance: [
+    {
+      date: { type: Date, required: true },
+      status: { type: String, enum: ['present', 'absent', 'leave'], required: true },
+      markedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      remark: String
+    }
+  ]  
+}, { timestamps: true });
 
 module.exports = mongoose.model("User", userSchema);

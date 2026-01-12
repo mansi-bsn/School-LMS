@@ -1,32 +1,15 @@
 const bcrypt = require('bcrypt');
-
 const User = require('../../models/user/user.model');
 const Standard = require('../../models/standard/standardModel');
 const Subject = require('../../models/subject/subjectModel');
 
-// subject controller 
-const getSubjects = async (req, res) => {
-  try {
-    const subjects = await Subject
-      .find()
-      .populate('stdId', 'stdName')
-      .populate('teacherId', 'name email');
-
-    res.status(200).json({
-      message: "Subjects fetched successfully",
-      data: subjects
-    });
-
-  } catch (error) {
-    res.status(500).json({
-      message: "Error fetching subjects",
-      error: error.message
-    });
-  }
-};
-
-
 // Teacher controller 
+
+const getTeacher = async (req, res) => {
+  const allTeacher = await User.find({role: "teacher"});
+  console.log("All Teacher: ", allTeacher);
+  res.json(allTeacher);
+}
 
 const TeacherRegister = async (req, res) => {
   try {
@@ -155,11 +138,16 @@ const deleteTeacher = async (req, res) => {
   }
 };
 
+const getStandard = async (req, res) => {
+  const allStandard = await Standard.find();
+  console.log("All Standard: ", allStandard);
+  res.json(allStandard);
+}
 
 const addStandard = async (req, res) => {
     try {
         console.log("Req body: ", req.body);
-        const standard = await new Standard(req.body);
+        const standard = new Standard(req.body);
         await standard.save();
         res.json("Standard created successfully...");
     } catch (error) {
@@ -208,6 +196,26 @@ const deleteStandard = async (req, res) => {
   }
 };
 
+// subject controller 
+const getSubjects = async (req, res) => {
+  try {
+    const subjects = await Subject
+      .find()
+      .populate('stdId', 'stdName')
+      .populate('teacherId', 'name email');
+
+    res.status(200).json({
+      message: "Subjects fetched successfully",
+      data: subjects
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Error fetching subjects",
+      error: error.message
+    });
+  }
+};
 
 const addSubject = async (req, res) => {
     try {
@@ -244,17 +252,17 @@ const deleteSubject = async (req, res) => {
   }
 };
 
-
-
 module.exports = {
-    getSubjects,
-    TeacherRegister,
-    editTeacher,
-    deleteTeacher,
-    addStandard,
-    editStandard,
-    deleteStandard,
-    addSubject,
-    editSubject,
-    deleteSubject
+  getTeacher,
+  TeacherRegister,
+  editTeacher,
+  deleteTeacher,
+  getStandard,
+  addStandard,
+  editStandard,
+  deleteStandard,
+  getSubjects,
+  addSubject,
+  editSubject,
+  deleteSubject
 };

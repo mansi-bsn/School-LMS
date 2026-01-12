@@ -13,26 +13,27 @@ router.get('/', (req, res) => {
 router.post('/register', authController.register);
 router.post('/login', authController.login);
 
-// get subjects 
-router.get('/getSubjects', authMiddleware.authToken, checkRole(['admin']), adminController.getSubjects);
-
 // teacher crud 
+router.get('/viewTeachers', authMiddleware.authToken, checkRole(['admin']), adminController.getTeacher);
 router.post('/addTeacher', authMiddleware.authToken, checkRole(['admin']), adminController.TeacherRegister);
-router.put('/addTeacher/:id', authMiddleware.authToken, checkRole(['admin']), adminController.editTeacher);
-router.delete('/addTeacher/:id', authMiddleware.authToken, checkRole(['admin']), adminController.deleteTeacher);
+router.put('/editTeacher/:id', authMiddleware.authToken, checkRole(['admin']), adminController.editTeacher);
+router.delete('/deleteTeacher/:id', authMiddleware.authToken, checkRole(['admin']), adminController.deleteTeacher);
 // student crud 
+router.get('/viewStudents', authMiddleware.authToken, checkRole(['admin']), studentController.getStudent);
 router.post('/addStudent', authMiddleware.authToken, checkRole(['admin']), studentController.StudentRegister);
-router.put('/addStudent/:id', authMiddleware.authToken, checkRole(['admin']), studentController.editStudent);
-router.delete('/addStudent/:id', authMiddleware.authToken, checkRole(['admin']), studentController.deleteStudent);
+router.put('/editStudent/:id', authMiddleware.authToken, checkRole(['admin']), studentController.editStudent);
+router.delete('/deleteStudent/:id', authMiddleware.authToken, checkRole(['admin']), studentController.deleteStudent);
 
 // standard crud 
+router.get('/viewStandards', authMiddleware.authToken, checkRole(['admin']), adminController.getStandard);
 router.post('/addStandard', authMiddleware.authToken, checkRole(['admin']), adminController.addStandard);
-router.put('/addStandard/:id', authMiddleware.authToken, checkRole(['admin']), adminController.editStandard);
-router.delete('/addStandard/:id', authMiddleware.authToken, checkRole(['admin']), adminController.deleteStandard);
+router.put('/editStandard/:id', authMiddleware.authToken, checkRole(['admin']), adminController.editStandard);
+router.delete('/deleteStandard/:id', authMiddleware.authToken, checkRole(['admin']), adminController.deleteStandard);
 
 // subject crud 
+router.get('/viewSubjects', authMiddleware.authToken, checkRole(['admin']), adminController.getSubjects);
 router.post('/addSubject', authMiddleware.authToken, checkRole(['admin']), adminController.addSubject);
-router.put('/addSubject/:id', authMiddleware.authToken, checkRole(['admin']), adminController.editSubject);
-router.delete('/addSubject/:id', authMiddleware.authToken, checkRole(['admin']), adminController.deleteSubject);
+router.put('/editSubject/:id', authMiddleware.authToken, checkRole(['admin']), adminController.editSubject);
+router.delete('/deleteSubject/:id', authMiddleware.authToken, checkRole(['admin']), adminController.deleteSubject);
 
 module.exports = router;

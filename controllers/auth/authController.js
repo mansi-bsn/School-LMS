@@ -37,7 +37,7 @@ const login = async (req, res) => {
 
     await User.findByIdAndUpdate(user.id, { token: token });
     console.log("Token:", token);
-    res.json({ message: 'Admin login endpoint', "status": 200, "user": user, "token": token });
+    res.json({ message: 'Admin login endpoint', "status": 200, "token": token });
 };
 
 module.exports = {

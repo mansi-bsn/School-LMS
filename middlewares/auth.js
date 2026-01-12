@@ -22,3 +22,17 @@ const authToken = (req, res, next) => {
 }
 
 module.exports = { authToken };
+
+
+// obj{
+    // body:
+   
+//}
+
+
+// obj. c = "dkfmfd"
+
+//obj{
+    //body,
+    // user
+//}
